@@ -3,6 +3,10 @@
 # based on: https://wiki.nura.eco/index.php?title=OnePlus_10_Pro_(oneplus-negroni)
 #I'll sort it all out later.
 
+#will need to check os if outside the chroot, so the script must have support for self-calling
+#Todo: Copypaste in chunks of my self-calling scripts in my scripts playground repo...
+# https://stackoverflow.com/questions/19477682/bash-script-determine-vendor-and-install-system-apt-get-yum-etc
+
 if [ not exist "../archphone"]
   mkdir ./archphone
   cd ./archphone
