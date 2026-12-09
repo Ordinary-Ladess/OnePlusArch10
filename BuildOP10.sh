@@ -6,8 +6,9 @@
 #will need to check os if outside the chroot, so the script must have support for self-calling
 #Todo: Copypaste in chunks of my self-calling scripts in my scripts playground repo...
 # https://stackoverflow.com/questions/19477682/bash-script-determine-vendor-and-install-system-apt-get-yum-etc
-
-if [ not exist "../archphone"]
+mainScript()
+{
+if [ ! -f "../archphone"]
   mkdir ./archphone
   cd ./archphone
 fi
@@ -50,7 +51,16 @@ sudo cp /etc/vconsole.conf alarm/etc/
 
 # mount root.img and init prepare Arch Linux ARM environment
 sudo mount root.img alarm/mnt
-sudo chroot alarm
+
+#copy script into chroot
+#run chroot alarm with init=this-script
+
+}
+
+
+runInChroot()
+{
+# in here after sudo chroot alarm
 
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
@@ -102,7 +112,10 @@ passwd -R /mnt root
 sed -i -E 's/^MODULES=\(([^)]*)\)/MODULES=(phy-qcom-qmp-ufs)/; s/\<(microcode|autodetect|kms)\>//g; s/  +/ /g' /etc/mkinitcpio.conf
 mkinitcpio -k /boot/Image.gz -g /boot/initramfs-linux.img
 exit
+}
 
+postProcesses()
+{
 # put kernel modules in rootfs
 sudo cp -r linux/output/out-modules/lib/modules/ alarm/mnt/lib/
 
@@ -134,3 +147,18 @@ mkbootimg --ramdisk initramfs-linux.img --header_version 4 --pagesize 4096 --os_
 
 # convert root into android sparse image
 img2simg root.img sparse_root.img
+}
+
+case $1 in
+  ChrootMode)
+  runInChroot()
+  ;;
+
+  *)
+  mainScript()
+
+
+
+
+
+
