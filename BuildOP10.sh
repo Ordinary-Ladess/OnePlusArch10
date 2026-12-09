@@ -8,7 +8,7 @@
 # https://stackoverflow.com/questions/19477682/bash-script-determine-vendor-and-install-system-apt-get-yum-etc
 mainScript()
 {
-if [ ! -f "../archphone"]
+if [ ! -d "../archphone"]
   mkdir ./archphone
   cd ./archphone
 fi
