@@ -6,6 +6,12 @@
 #will need to check os if outside the chroot, so the script must have support for self-calling
 #Todo: Copypaste in chunks of my self-calling scripts in my scripts playground repo...
 # https://stackoverflow.com/questions/19477682/bash-script-determine-vendor-and-install-system-apt-get-yum-etc
+
+# Script configuration options for quicker editing (not yet implemented)
+ArchArmstrap='https://ca.us.mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz'
+SourceKernelFrom=https://github.com/Xlie-Electronic-Customs/linux.git
+KernelBranch=7.3-rc4
+
 mainScript()
 {
 if [ ! -d "../archphone"]
@@ -16,6 +22,8 @@ fi
 
 # Download Xile's linux sources, todo, use variables for easier updating:
 git clone --branch 7.3-rc4 --single-branch https://github.com/Xlie-Electronic-Customs/linux.git
+#git clone --branch $KernelBranch --single-branch $SourceKernelFrom
+
 
 #build the damn thing...
 cd linux
@@ -26,12 +34,8 @@ make O=output ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- INSTALL_MOD_PATH=out-m
 cd ..
 
 
-
-#Dumping this here, but, the script won't work because parts need to run in the rootfs chroot context:
-##############################
-##############################
-##############################
-curl -O 'https://ca.us.mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz'
+ curl -O 'https://ca.us.mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz'
+#curl -O $ArchArmstrap
 
 # create rootfs
 truncate -s 5G root.img
