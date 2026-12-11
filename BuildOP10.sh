@@ -14,10 +14,9 @@ KernelBranch=7.3-rc4
 
 mainScript()
 {
-if [ ! -d "../archphone"]
-  mkdir ./archphone
-  cd ./archphone
-fi
+#if [ ! -d "../archphone"] # what was I thinking, lol... when git-cloned, and/or running, we're running in the working Dir.
+  mkdir ./buildDir
+  cd ./buildDir
 
 
 # Download Xile's linux sources, todo, use variables for easier updating:
