@@ -55,7 +55,9 @@ sudo cp /etc/vconsole.conf alarm/etc/
 # mount root.img and init prepare Arch Linux ARM environment
 sudo mount root.img alarm/mnt
 
-#copy script into chroot
+#copy script into chroot and put a file for chroot auto-detect logic
+cp $ScriptName alarm/bin/
+touch alarm/etc/chroot_test
 #run chroot alarm with init=this-script
 
 }
@@ -158,7 +160,13 @@ case $1 in
   ;;
 
   *)
+  #automation logic goes here, mabe able to drop case logic for simpler use.... lunchtime thoughts as time runs out.
+  #if exist /etc/chroot_detect
+  #runInChroot()
+  #exit
+  #fi
   mainScript()
+  #
 
 
 
