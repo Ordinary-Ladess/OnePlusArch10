@@ -12,7 +12,7 @@ ArchArmstrap='https://ca.us.mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-late
 SourceKernelFrom=https://github.com/Xlie-Electronic-Customs/linux.git
 KernelBranch=7.3-rc4
 ChrootUser=person
-$ChrootUserPass=1234
+ChrootUserPass=1234
 
 
 mainScript()
