@@ -11,6 +11,9 @@
 ArchArmstrap='https://ca.us.mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz'
 SourceKernelFrom=https://github.com/Xlie-Electronic-Customs/linux.git
 KernelBranch=7.3-rc4
+ChrootUser=person
+$ChrootUserPass=1234
+
 
 mainScript()
 {
@@ -109,9 +112,8 @@ systemctl --root=/mnt enable msm-firmware-loader
 systemctl --root=/mnt enable msm-firmware-loader-unpack
 systemctl --root=/mnt enable rmtfs
 systemctl --root=/mnt enable tqftpserv
-useradd -R /mnt <your username> -m -p <user password>
-passwd -R /mnt root
-<root password>
+useradd -R /mnt $ChrootUser -m -p $ChrootUserPass
+# Need to make password pass to > passwd -R /mnt root
 
 # build initramfs
 sed -i -E 's/^MODULES=\(([^)]*)\)/MODULES=(phy-qcom-qmp-ufs)/; s/\<(microcode|autodetect|kms)\>//g; s/  +/ /g' /etc/mkinitcpio.conf
