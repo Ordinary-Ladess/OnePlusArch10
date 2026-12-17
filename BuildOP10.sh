@@ -158,7 +158,7 @@ img2simg root.img sparse_root.img
 
 case $1 in
   ChrootMode)
-  runInChroot()
+  runInChroot
   ;;
 
   *)
@@ -167,7 +167,7 @@ case $1 in
   #runInChroot()
   #exit
   #fi
-  mainScript()
+  mainScript
   #
 
 
