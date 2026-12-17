@@ -169,6 +169,7 @@ case $1 in
   #fi
   mainScript
   #
+esac
 
 
 
