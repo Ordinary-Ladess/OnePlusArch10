@@ -3,3 +3,5 @@ Needs base development including:
 GCC
 Make
 ...
+This covers a lot of the dev tools:
+pacman -S base-devel
