@@ -10,12 +10,15 @@
 # https://stackoverflow.com/questions/19477682/bash-script-determine-vendor-and-install-system-apt-get-yum-etc
 
 # Script configuration options for quicker editing (not yet implemented)
+ScriptName=$0
+echo $ScriptName
+sleep 1
 ArchArmstrap='https://ca.us.mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz'
 SourceKernelFrom=https://github.com/Xlie-Electronic-Customs/linux.git
 KernelBranch=7.3-rc4
 ChrootUser=person
 ChrootUserPass=1234
-
+echo config variables stage...
 
 mainScript()
 {
@@ -36,14 +39,55 @@ make O=output ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j$(nproc) sm8450.conf
 make O=output ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j$(nproc)
 make O=output ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- INSTALL_MOD_PATH=out-modules modules_install
 cd ..
+echo attempted the kernel compile, in 10 seconds CTRL+C exits
+sleep 1
+echo 9...
+sleep 1
+echo 8...
+sleep 1
+echo 7...
+sleep 1
+echo 6...
+sleep 1
+echo 5...
+sleep 1
+echo 4...
+sleep 1
+echo 3...
+sleep 1
+echo 2...
+sleep 1
+echo 1...
+sleep 1
 
 
  curl -O 'https://ca.us.mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz'
 #curl -O $ArchArmstrap
+echo attempted to get Archlinux bootstrap, in 10 seconds CTRL+C exits
+sleep 1
+echo 9...
+sleep 1
+echo 8...
+sleep 1
+echo 7...
+sleep 1
+echo 6...
+sleep 1
+echo 5...
+sleep 1
+echo 4...
+sleep 1
+echo 3...
+sleep 1
+echo 2...
+sleep 1
+echo 1...
+sleep 1
 
 # create rootfs
 truncate -s 5G root.img
 mkfs.ext4 root.img -L root
+echo did the creating rootfs
 
 # setup Arch Linux ARM root environment 
 mkdir alarm
@@ -63,6 +107,7 @@ sudo mount root.img alarm/mnt
 #copy script into chroot and put a file for chroot auto-detect logic
 cp $ScriptName alarm/bin/
 touch alarm/etc/chroot_test
+echo 
 #run chroot alarm with init=this-script
 
 }
