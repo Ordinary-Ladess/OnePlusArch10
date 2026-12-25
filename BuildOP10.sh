@@ -107,7 +107,7 @@ sudo mount root.img alarm/mnt
 #copy script into chroot and put a file for chroot auto-detect logic
 cp $ScriptName alarm/bin/
 touch alarm/etc/chroot_test
-echo 
+echo This point is the point we do something like chroot workingdir init=this-script
 #run chroot alarm with init=this-script
 
 }
