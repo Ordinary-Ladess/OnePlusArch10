@@ -7,6 +7,6 @@
 # echo $BUILD_SUDO_PASSWORD |sudo -v -S
 sudo -v -S
 sudo pacman -Syyu
-sudo pacman -S base-devel aarch64-linux-gnu-gcc
+sudo pacman -S base-devel aarch64-linux-gnu-gcc qemu-user-static qemu-user-static-binfmt
 
 
